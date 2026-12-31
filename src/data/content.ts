@@ -1,129 +1,68 @@
-export const ASSETS = {
-  heroPortrait: '/src/assets/images/elisa_hero_portrait_1798700097435.jpg',
-  aboutPortrait: '/src/assets/images/elisa_about_portrait_1798700097637.jpg',
-} as const;
+export const LINKS = {
+  linkedin: 'https://www.linkedin.com/in/elisa-marten-26102518a/',
+  podcast: 'https://www.buzzsprout.com/2017171/episodes/19643753-start-a-business-with-just-a-skill-land-your-first-client-ft-elisa-marten-founder-revenue-mate',
+};
 
-export const PLACEHOLDERS = {
-  pricePerMeeting: '[PRICE PER MEETING]',
-  bookingLink: '[BOOKING LINK]',
-  linkedinUrl: '[LINKEDIN URL]',
-  contactEmail: '[CONTACT EMAIL]',
-  portraitTag: '[PORTRAIT]',
-} as const;
+export const NAV = [
+  ['how', 'How it works'],
+  ['call', 'Hear a call'],
+  ['pay', 'What you pay'],
+  ['elisa', 'Elisa'],
+] as const;
 
-export interface JourneyStop {
-  index: string;
-  id: string;
-  title: string;
-  channel: string;
-  summary: string;
-  detailLine: string;
-}
-
-export const JOURNEY_STOPS: JourneyStop[] = [
-  {
-    index: '01',
-    id: 'target-list',
-    title: 'Target list',
-    channel: 'Account research',
-    summary: 'Every campaign starts with a tightly scoped list of decision-makers who match your actual buying profile — verified direct dials and active LinkedIn profiles.',
-    detailLine: 'No scraped filler · No spray-and-pray',
-  },
-  {
-    index: '02',
-    id: 'linkedin-touch',
-    title: 'LinkedIn touch',
-    channel: 'Warm familiarity',
-    summary: 'Short, human LinkedIn touches put your name and point of view in front of the prospect before a phone call ever lands.',
-    detailLine: 'Profile visit · Connection note · Concise DM',
-  },
-  {
-    index: '03',
-    id: 'cold-call',
-    title: 'Cold call',
-    channel: 'Direct conversation',
-    summary: 'Structured outbound dialing references the exact context from LinkedIn so the conversation opens naturally instead of reading off a rigid script.',
-    detailLine: 'Direct dial · Natural opener · Live objection handling',
-  },
-  {
-    index: '04',
-    id: 'qualification',
-    title: 'Qualification',
-    channel: 'Fit confirmation',
-    summary: 'Before any invite goes out, we confirm the prospect matches the criteria agreed upfront: role, problem relevance, and genuine willingness to meet.',
-    detailLine: 'Role match · Pain confirmed · Mutual time agreed',
-  },
-  {
-    index: '05',
-    id: 'booked-slot',
-    title: 'Booked slot',
-    channel: 'Calendar handoff',
-    summary: 'The calendar invite drops straight onto your team’s schedule with call context attached. You only pay when the meeting is booked.',
-    detailLine: `Pay per meeting · ${PLACEHOLDERS.pricePerMeeting}`,
-  },
+/** Example rows, marked as examples on the page. */
+export const LIST: [string, string, boolean][] = [
+  ['VP of Sales', 'Software, 120 people', true],
+  ['Marketing intern', 'Software, 120 people', false],
+  ['Founder', 'Logistics, 40 people', true],
+  ['Head of Sales', 'Out of your region', false],
+  ['Chief Revenue Officer', 'Fintech, 300 people', true],
 ];
 
-export interface ProofPlaceholder {
-  id: string;
-  resultTag: string;
-  quote: string;
-  attribution: string;
-  context: string;
+export interface Beat {
+  say: string;
+  replies?: [string, string][];
+  end?: 'booked' | 'passed';
 }
 
-export const PROOF_ITEMS: ProofPlaceholder[] = [
-  {
-    id: 'proof-1',
-    resultTag: '[CLIENT RESULT]',
-    quote: '[TESTIMONIAL — Add a short verbatim quote from a founder or VP of Sales describing the shift from empty retainers to qualified outbound conversations.]',
-    attribution: '[CLIENT NAME · ROLE · COMPANY]',
-    context: 'Cold calling + LinkedIn system · Outcome slot reserved',
+/** A sample cold call. The visitor plays Jordan, a head of sales. */
+export const CALL: Record<string, Beat> = {
+  start: {
+    say: 'Hi Jordan, it’s Sam from Revenue Mate. We haven’t spoken before. Can I take thirty seconds to say why I called?',
+    replies: [['I’m in the middle of something.', 'busy'], ['Not interested.', 'no'], ['Go on. Thirty seconds.', 'pitch']],
   },
-  {
-    id: 'proof-2',
-    resultTag: '[CLIENT RESULT]',
-    quote: '[TESTIMONIAL — Add a concrete client remark detailing meeting quality, handoff notes, or how quickly the first calls reached the calendar.]',
-    attribution: '[CLIENT NAME · ROLE · COMPANY]',
-    context: 'Performance model · Outcome slot reserved',
+  busy: {
+    say: 'Fair, bad timing. I can give you the one-line version now, or call Thursday morning. Which is easier?',
+    replies: [['Give me the one line.', 'pitch'], ['Thursday morning.', 'later']],
   },
-  {
-    id: 'proof-3',
-    resultTag: '[CLIENT RESULT]',
-    quote: '[TESTIMONIAL — Add a third verified customer quote once approved for publication. No invented metrics or logos displayed.]',
-    attribution: '[CLIENT NAME · ROLE · COMPANY]',
-    context: 'B2B outbound program · Outcome slot reserved',
+  no: {
+    say: 'That’s fair, you don’t know what it is yet. One question and I’ll go. Do your reps have to find their own meetings right now?',
+    replies: [['Yes, and it’s slow.', 'pitch'], ['No, we’re covered.', 'pass']],
   },
-];
+  pitch: {
+    say: 'We do the calling and the LinkedIn messages, so your reps spend their day talking to people who already agreed to meet.',
+    replies: [['Just send me an email.', 'email'], ['What does it cost?', 'cost']],
+  },
+  email: {
+    say: 'Happy to. So it isn’t one more email you delete, what would it need to answer?',
+    replies: [['What it costs.', 'cost'], ['Whether it works in my market.', 'fit']],
+  },
+  cost: {
+    say: 'You pay for each meeting we book. Want to look at your market together for fifteen minutes and see if it adds up?',
+    replies: [['Sure. Thursday at ten.', 'booked'], ['Not right now.', 'pass']],
+  },
+  fit: {
+    say: 'Good question, and I’d rather check than guess. Fifteen minutes on Thursday, and I’ll tell you if it doesn’t.',
+    replies: [['Okay, Thursday at ten.', 'booked'], ['Not right now.', 'pass']],
+  },
+  later: { say: 'Thursday it is. I’ll send an invite for ten so it’s in your calendar. Speak then.', end: 'booked' },
+  booked: { say: 'Thursday at ten. The invite is on its way. Thanks, Jordan.', end: 'booked' },
+  pass: { say: 'Understood. Thanks for being straight with me, Jordan. Have a good one.', end: 'passed' },
+};
 
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-export const FAQ_ITEMS: FaqItem[] = [
-  {
-    id: 'qualified-meeting',
-    question: 'What counts as a qualified meeting?',
-    answer:
-      'Before launch, we write down the exact qualification rules together: target company profile, decision-maker titles, and the business problem you solve. A meeting counts only when a prospect matching those rules accepts the invite and agrees to a focused conversation. Pricing per meeting is finalized on the intro call: [PRICE PER MEETING].',
-  },
-  {
-    id: 'no-shows',
-    question: 'What happens with no-shows?',
-    answer:
-      'You should not absorb silent calendars. Before a booked slot happens, prospects receive direct confirmation touchpoints to keep show intent clear. If a prospect misses the call without rescheduling, our active re-booking workflow pursues a new slot — exact billing terms for no-shows and reschedules are spelled out plainly in the agreement before you sign.',
-  },
-  {
-    id: 'setup-time',
-    question: 'How long does setup take?',
-    answer:
-      'Onboarding covers ICP definition, list building and verification, cold call talk tracks, LinkedIn messaging sequences, and calendar routing into your team’s booking flow. The exact launch date depends on list readiness and channel warmup status, and we walk through your realistic start schedule on our first call.',
-  },
-  {
-    id: 'not-for',
-    question: 'Who is this not for?',
-    answer:
-      'Revenue Mate is not a fit if your offer has no proven buyer yet, if you sell very low-ticket products where outbound unit economics do not work, or if your team cannot respond to and run booked sales conversations promptly. It is built for B2B founders and sales leaders who already close deals and need more qualified conversations on the calendar.',
-  },
+export const FAQ = [
+  ['What counts as a qualified meeting?', 'You agree the rules before the first call: which companies, which job titles, and which problem you solve. A meeting counts when someone who fits those rules accepts a time.'],
+  ['What about no-shows?', 'Prospects get a reminder before the meeting. If someone misses it, the team tries to rebook. How no-shows are billed is written into the agreement before you sign.'],
+  ['How long does setup take?', 'Setup covers your ideal customer, the prospect list, the call script, the LinkedIn messages and your calendar link. You get a start date on the first call.'],
+  ['Who is it not for?', 'Teams with no proven buyer yet, very low-priced products, or teams that can’t take the meetings once they’re booked.'],
 ];
